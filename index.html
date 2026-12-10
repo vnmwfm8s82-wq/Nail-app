@@ -437,7 +437,26 @@ input,textarea,select{font-family:inherit;font-size:17px}
 .money-wrap{position:relative}
 .money-wrap input{padding-right:44px!important;font-size:22px!important;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .money-wrap .won{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:800;color:var(--ink-soft)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field select{
+  width:100%;min-height:54px;padding:12px 40px 12px 14px;border-radius:15px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:17px;font-weight:700;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 24px,calc(100% - 15px) 24px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+/* 시작·종료 시간: iOS Safari는 time input의 고유 너비를 그대로 밀어 넣어 두 칸이 겹칩니다.
+   칸 자체가 줄어들 수 있게 minmax(0,1fr) + min-width:0 으로 묶고, 안쪽 글자는 가운데로 모읍니다. */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two > .field{min-width:0;margin-bottom:14px}
+.two > .field > label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two > .field > input{display:block;width:100%!important;min-width:0;max-width:100%;box-sizing:border-box}
+.two input[type=time]{padding-left:6px;padding-right:6px;text-align:center;text-align-last:center}
+.two input[type=time]::-webkit-date-and-time-value{margin:0;text-align:center}
+.two input[type=time]::-webkit-datetime-edit{display:block;min-width:0;text-align:center}
+@supports (-webkit-touch-callout:none){
+  /* iOS Safari 전용: 겹침이 남지 않도록 한 번 더 조입니다 */
+  .two > .field{overflow:hidden}
+  .two input[type=time]{min-width:0;width:100%}
+}
 .quick{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .quick button{
   min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
@@ -560,6 +579,43 @@ input,textarea,select{font-family:inherit;font-size:17px}
   background:rgba(30,20,22,.66);color:#fff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
 .fp .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-soft)}
+
+/* ---------- 서비스 메뉴 고르기 ---------- */
+.svc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 10px}
+.svc-tabs button{
+  min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink-soft);cursor:pointer;
+}
+.svc-tabs button.on{background:var(--mint-soft);border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--mint-deep)}
+#sheetSvc .sheet{position:relative}
+.svc-close{position:absolute;right:16px;top:24px;border:0;background:none;padding:2px 4px;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink-soft);cursor:pointer}
+#sheetSvc .sheet-body{padding-bottom:4px}
+.svc-list{display:flex;flex-direction:column;gap:6px}
+.svc-cat{margin:10px 4px 2px;font-size:13px;font-weight:800;color:var(--ink-soft);letter-spacing:.02em}
+.svc-cat:first-child{margin-top:0}
+.svc-row{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);
+}
+.svc-row.on{border-color:color-mix(in srgb,var(--mint) 50%,transparent);background:var(--mint-soft)}
+.svc-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px 0;font-family:inherit;cursor:pointer}
+.svc-name{display:block;font-size:15.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-meta{display:block;font-size:13px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.svc-row.on .svc-meta{color:var(--mint-deep)}
+.svc-qty{flex:0 0 auto;display:flex;align-items:center;gap:5px}
+.svc-qty button{
+  width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);
+  color:var(--ink-soft);font-family:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.svc-row.on .svc-qty button[data-svcplus]{border-color:var(--mint);background:var(--mint);color:#fff}
+.svc-qty .n{min-width:16px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.svc-sum{
+  margin:0 -18px;padding:10px 18px;background:var(--card2);border-top:1px solid var(--line-soft);
+  font-size:14px;font-weight:700;color:var(--ink-soft);text-align:center;font-variant-numeric:tabular-nums;
+}
+.svc-sum b{color:var(--ink);font-weight:800}
+.svc-sum .big{font-size:16px;color:var(--mint-deep)}
 
 /* ---------- confirm ---------- */
 .confirm{max-width:460px;border-radius:24px;margin:0 12px calc(env(safe-area-inset-bottom) + 18px);padding-bottom:20px}
@@ -700,6 +756,7 @@ input,textarea,select{font-family:inherit;font-size:17px}
     <h1 class="display">시술사진 <span class="dow" id="photoCount">0장</span></h1>
     <p class="summary">고객별로 찍어 둔 시술사진을 모아 봐요</p>
   </div>
+  <div class="add-row" style="margin-top:14px"><button class="btn-primary" id="photoAdd">＋ 사진 올리기</button></div>
   <div class="filterbar">
     <select id="photoCust" aria-label="고객별로 보기"><option value="">전체 고객</option></select>
     <div class="sortchips">
@@ -817,7 +874,10 @@ input,textarea,select{font-family:inherit;font-size:17px}
       </div>
     </div>
     <div class="field">
-      <label for="fService">시술 메뉴</label>
+      <div class="label-row">
+        <label for="fService">시술 메뉴</label>
+        <button type="button" class="mini-link" id="fSvcPick">서비스 선택 ›</button>
+      </div>
       <input id="fService" type="text" autocomplete="off" placeholder="예: 젤 네일">
       <div class="chips" id="serviceChips"></div>
     </div>
@@ -828,6 +888,15 @@ input,textarea,select{font-family:inherit;font-size:17px}
     <div class="field">
       <label for="fMemo">메모</label>
       <textarea id="fMemo" placeholder="적어 두고 싶은 말"></textarea>
+    </div>
+    <div class="field">
+      <label>사진</label>
+      <div class="photo-pick">
+        <button type="button" id="apCam">📷 사진 찍기</button>
+        <button type="button" id="apLib">🖼️ 앨범에서 고르기</button>
+      </div>
+      <div class="form-photos" id="apPhotos"></div>
+      <p class="photo-hint" id="apPhotoHint" hidden>사진은 휴대폰 안에만 저장돼요</p>
     </div>
     <div class="field">
       <label>상태</label>
@@ -843,6 +912,46 @@ input,textarea,select{font-family:inherit;font-size:17px}
       <button class="btn-ghost danger" id="sheetDelete" hidden>지우기</button>
       <button class="btn-primary" id="sheetSave">저장</button>
     </div>
+    <input type="file" id="apCamInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="apLibInput" accept="image/*" multiple hidden>
+  </div>
+</div>
+
+<!-- ============ 사진 올리기 시트 ============ -->
+<div class="sheet-wrap" id="sheetPhoto" hidden>
+  <div class="sheet-bg" data-close="sheetPhoto"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <h2>사진 올리기</h2>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="ppCust">고객</label>
+        <select id="ppCust"></select>
+      </div>
+      <div class="field">
+        <label for="ppDate">날짜</label>
+        <input id="ppDate" type="date">
+      </div>
+      <div class="field">
+        <label for="ppService">시술 메뉴 (안 적어도 돼요)</label>
+        <input id="ppService" type="text" autocomplete="off" placeholder="예: 젤 네일">
+      </div>
+      <div class="field">
+        <label>사진</label>
+        <div class="photo-pick">
+          <button type="button" id="ppCam">📷 사진 찍기</button>
+          <button type="button" id="ppLib">🖼️ 앨범에서 고르기</button>
+        </div>
+        <div class="form-photos" id="ppPhotos"></div>
+        <p class="photo-hint">사진은 휴대폰 안에만 저장돼요</p>
+      </div>
+      <p class="err" id="ppErr" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-primary" id="ppSave">저장</button>
+    </div>
+    <input type="file" id="ppCamInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="ppLibInput" accept="image/*" multiple hidden>
   </div>
 </div>
 
@@ -925,7 +1034,10 @@ input,textarea,select{font-family:inherit;font-size:17px}
         <input id="txDate" type="date">
       </div>
       <div class="field">
-        <label for="txService">시술 메뉴</label>
+        <div class="label-row">
+          <label for="txService">시술 메뉴</label>
+          <button type="button" class="mini-link" id="txSvcPick">서비스 선택 ›</button>
+        </div>
         <input id="txService" type="text" autocomplete="off" placeholder="예: 젤 네일">
         <div class="chips" id="txServiceChips"></div>
       </div>
@@ -962,6 +1074,30 @@ input,textarea,select{font-family:inherit;font-size:17px}
     </div>
     <input type="file" id="txCamInput" accept="image/*" capture="environment" hidden>
     <input type="file" id="txLibInput" accept="image/*" multiple hidden>
+  </div>
+</div>
+
+<!-- ============ 서비스 메뉴 고르기 ============ -->
+<div class="sheet-wrap" id="sheetSvc" hidden>
+  <div class="sheet-bg" data-close="sheetSvc"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <h2>서비스 선택</h2>
+    <button type="button" class="svc-close" data-close="sheetSvc">닫기</button>
+    <p class="who" id="svcWho">여러 개 고르면 시간과 금액이 저절로 합쳐져요</p>
+    <div class="svc-tabs" id="svcTabs">
+      <button type="button" data-svccat="전체" class="on">전체</button>
+      <button type="button" data-svccat="손">손관리</button>
+      <button type="button" data-svccat="발">발관리</button>
+    </div>
+    <div class="sheet-body">
+      <div class="svc-list" id="svcList"></div>
+    </div>
+    <div class="svc-sum" id="svcSum">아직 고른 메뉴가 없어요</div>
+    <div class="sheet-foot">
+      <button class="btn-ghost" id="svcClear">고른 것 지우기</button>
+      <button class="btn-primary" id="svcApply">적용</button>
+    </div>
   </div>
 </div>
 
@@ -1078,6 +1214,38 @@ var P = {
 var STATUS = ['예약','완료','취소'];
 var WEEKDAY = ['일','월','화','수','목','금','토'];
 var WEEKDAY_LONG = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+
+/* ---------- 매장 서비스 메뉴 (가격·소오 시간) ---------- */
+var SERVICE_MENU = [
+  {n:'손케어', p:20000, m:30, c:'손'},
+  {n:'손케어 (회원가)', p:15000, m:30, c:'손'},
+  {n:'맨케어', p:25000, m:30, c:'손'},
+  {n:'맨케어(회원가)', p:20000, m:30, c:'손'},
+  {n:'쏙오프', p:10000, m:10, c:'손'},
+  {n:'쏙오프(회원)', p:0, m:10, c:'손'},
+  {n:'손젤', p:40000, m:60, c:'손'},
+  {n:'손젤(회원가)', p:30000, m:60, c:'손'},
+  {n:'손젤아트', p:59000, m:90, c:'손'},
+  {n:'젤프렌치', p:15000, m:30, c:'손'},
+  {n:'펄 그라데이션', p:20000, m:30, c:'손'},
+  {n:'시럽그라데이션', p:15000, m:30, c:'손'},
+  {n:'랩핑', p:5000, m:10, c:'손'},
+  {n:'익스텐션', p:10000, m:10, c:'손'},
+  {n:'변형 프렌치', p:15000, m:30, c:'손'},
+  {n:'아트 추가', p:10000, m:0, c:'손'},
+  {n:'자석젤or파우더', p:20000, m:30, c:'손'},
+  {n:'펄추가', p:10000, m:0, c:'손'},
+  {n:'젤페디', p:50000, m:60, c:'발'},
+  {n:'젤페디(회원가)', p:40000, m:60, c:'발'},
+  {n:'발젤아트', p:69000, m:90, c:'발'},
+  {n:'발케어', p:25000, m:30, c:'발'},
+  {n:'발케어 (회원가)', p:20000, m:30, c:'발'},
+  {n:'각질케어', p:35000, m:30, c:'발'},
+  {n:'각질케어(3만)', p:30000, m:30, c:'발'},
+  {n:'발톱스켈링 (엄지)', p:10000, m:20, c:'발'},
+  {n:'파고드는 발톱(엄지개당)', p:25000, m:20, c:'발'},
+  {n:'파고드는 발톱(엄지개당)(회원가)', p:20000, m:20, c:'발'}
+];
 
 function $(id){ return document.getElementById(id); }
 function pad(n){ return (n<10?'0':'')+n; }
@@ -1382,6 +1550,85 @@ function compressFile(file){
   });
 }
 
+/* ---------- 사진 붙이기 (예약 상세·시술·사진 탭 공용) ---------- */
+var photoBusy=false;
+function photoTilesHTML(photos){
+  return photos.map(function(p,i){
+    var inner = p.isNew
+      ? '<img src="'+p.thumb+'" alt="">'
+      : '<img data-photo="'+esc(p.id)+'" alt="">';
+    return '<div class="fp">'+inner+'<button type="button" class="x" data-rmphoto="'+i+'" aria-label="사진 빼기">×</button></div>';
+  }).join('');
+}
+function bindPhotoRemove(box, photos, removed, rerender){
+  Array.prototype.forEach.call(box.querySelectorAll('[data-rmphoto]'),function(b){
+    b.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var i=Number(b.getAttribute('data-rmphoto'));
+      var p=photos[i];
+      if(!p) return;
+      if(!p.isNew && removed) removed.push(p.id);
+      photos.splice(i,1);
+      rerender();
+    });
+  });
+}
+function collectPhotoFiles(fileList, photos, rerender){
+  var files=Array.prototype.slice.call(fileList||[]).filter(function(f){
+    return f && /^image\//.test(f.type||'');
+  });
+  if(!files.length) return;
+  if(photoBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
+  photoBusy=true;
+  toast('사진 준비 중…');
+  var chain=Promise.resolve();
+  files.forEach(function(f){
+    chain=chain.then(function(){
+      return compressFile(f).then(function(out){
+        photos.push({id:newId('ph'), isNew:true, thumb:out.thumb, full:out.full});
+        rerender();
+      }).catch(function(){
+        toast('이 사진은 열 수 없어요. 다른 사진으로 해 보세요.');
+      });
+    });
+  });
+  chain.then(function(){
+    photoBusy=false;
+    toast(photos.length+'장 붙였어요');
+  });
+}
+/* 새로 붙인 사진만 IndexedDB에 넣고 정보를 남깁니다. 이미 있던 사진 id와 함께 돌려줍니다. */
+function storePhotos(photos, base){
+  var ids=[];
+  var chain=Promise.resolve();
+  photos.forEach(function(p){
+    if(!p.isNew){ ids.push(p.id); return; }
+    chain=chain.then(function(){
+      return idbPut({id:p.id, thumb:p.thumb, full:p.full, createdAt:nowISO()})
+        .then(function(){ return true; })
+        .catch(function(){ return false; })
+        .then(function(stored){
+          var meta={
+            id:p.id, customerId:base.customerId, recordId:base.recordId||null,
+            date:base.date, service:base.service||'', createdAt:nowISO()
+          };
+          if(base.apptId) meta.apptId=base.apptId;
+          if(!stored){ meta.full=p.full; meta.thumb=p.thumb; }
+          putRec(P.photo,meta);
+          ids.push(p.id);
+        });
+    });
+  });
+  return chain.then(function(){ return ids; });
+}
+function purgePhotoIds(ids){
+  (ids||[]).forEach(function(pid){
+    delRec(P.photo,pid);
+    idbDel(pid);
+    delete thumbCache[pid]; delete fullCache[pid];
+  });
+}
+
 /* ---------- 화면 상태 ---------- */
 var state = {
   tab:'today',
@@ -1394,10 +1641,11 @@ var state = {
   photoCust: '',
   photoSort: 'new'
 };
-var edit = { apptId:null, customerId:null, status:'예약' };
+var edit = { apptId:null, customerId:null, status:'예약', pickMins:0, endAuto:false };
 var editCust = { id:null };
 var chargeEdit = { id:null, customerId:null };
 var txEdit = { id:null, customerId:null, photos:[] };
+var apEdit = { photos:[], removed:[] };
 
 try{
   var st=sessionStorage.getItem('nail.tab'); if(st==='today'||st==='book'||st==='customers'||st==='photos') state.tab=st;
@@ -1789,7 +2037,7 @@ function renderPhotos(){
   if(!list.length){
     $('photoGrid').innerHTML='<div class="ph-none">'+
       (all.length ? emptyHTML('이 고객 사진은 아직 없어요.','다른 고객을 골라 보세요.')
-                  : emptyHTML('아직 시술사진이 없어요.','고객 차트에서 [＋ 시술·차감]을 눌러 사진을 찍어 보세요.'))+
+                  : emptyHTML('아직 시술사진이 없어요.','위의 [＋ 사진 올리기]를 눌러 사진을 찍어 보세요.'))+
       '</div>';
     return;
   }
@@ -1806,6 +2054,63 @@ function renderPhotos(){
   $('photoGrid').innerHTML=html;
   hydratePhotos($('photoGrid'));
 }
+
+/* ---------- 사진 탭: 바로 올리기 ---------- */
+var ppEdit = { photos:[] };
+function renderPpPhotos(){
+  var box=$('ppPhotos');
+  box.innerHTML=photoTilesHTML(ppEdit.photos);
+  hydratePhotos(box);
+  bindPhotoRemove(box, ppEdit.photos, null, renderPpPhotos);
+}
+function openPhotoSheet(custId){
+  if(!customers().length){ toast('먼저 고객을 추가해 주세요'); setTab('customers'); return; }
+  ppEdit.photos=[];
+  var sel=$('ppCust');
+  sel.innerHTML=customers().slice().sort(function(a,b){
+    return String(a.name).localeCompare(String(b.name),'ko');
+  }).map(function(c){
+    return '<option value="'+esc(c.id)+'">'+esc(c.name)+(c.phone?' · '+esc(fmtPhone(c.phone)):'')+'</option>';
+  }).join('');
+  if(custId) sel.value=custId;
+  $('ppDate').value=todayStr();
+  $('ppService').value='';
+  $('ppErr').hidden=true;
+  renderPpPhotos();
+  var body=document.querySelector('#sheetPhoto .sheet-body'); if(body) body.scrollTop=0;
+  openSheet('sheetPhoto');
+}
+$('photoAdd').addEventListener('click', function(){ openPhotoSheet(state.photoCust||''); });
+$('ppCam').addEventListener('click',function(){ $('ppCamInput').click(); });
+$('ppLib').addEventListener('click',function(){ $('ppLibInput').click(); });
+$('ppCamInput').addEventListener('change',function(e){
+  collectPhotoFiles(e.target.files, ppEdit.photos, renderPpPhotos);
+  e.target.value='';
+});
+$('ppLibInput').addEventListener('change',function(e){
+  collectPhotoFiles(e.target.files, ppEdit.photos, renderPpPhotos);
+  e.target.value='';
+});
+$('ppSave').addEventListener('click', function(){
+  if(photoBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
+  var err=$('ppErr');
+  var cid=$('ppCust').value;
+  var c=cid?getRec(P.customer,cid):null;
+  if(!c){ err.hidden=false; err.textContent='고객을 골라 주세요.'; return; }
+  if(!ppEdit.photos.length){ err.hidden=false; err.textContent='사진을 한 장 이상 붙여 주세요.'; return; }
+  err.hidden=true;
+  var date=$('ppDate').value||todayStr();
+  var service=$('ppService').value.trim();
+  storePhotos(ppEdit.photos, {customerId:c.id, recordId:null, date:date, service:service}).then(function(ids){
+    ppEdit.photos=[];
+    closeSheet('sheetPhoto');
+    state.photoCust=c.id;
+    renderPhotos();
+    toast('사진 '+ids.length+'장을 올렸어요');
+  }).catch(function(){
+    toast('사진을 저장하지 못했어요. 다시 해 보세요.');
+  });
+});
 
 /* ---------- 라이트박스 ---------- */
 var lbPhotoId=null;
@@ -1893,9 +2198,16 @@ function openSheetFor(dateStr, apptId, presetCustomer){
   setMoney('fAmount', a ? a.amount : '');
   $('fMemo').value = a ? (a.memo||'') : '';
   edit.customerId = a ? (a.customerId||null) : (presetCustomer?presetCustomer.id:null);
+  edit.pickMins=0;
+  edit.endAuto=false;
   setStatus(a ? (a.status||'예약') : '예약');
   $('sheetDelete').hidden = !a;
   $('nameSuggest').hidden=true;
+  apEdit.photos=[]; apEdit.removed=[];
+  (a && a.photoIds ? a.photoIds : []).forEach(function(pid){
+    apEdit.photos.push({id:pid, isNew:false});
+  });
+  renderApPhotos();
   renderServiceChips();
   updateFormActions();
   updateDurView();
@@ -1950,10 +2262,17 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-date-quick]'), fun
 
 /* 시작·종료 시간 · 소요 시간 */
 bindMoney('fAmount');
-['fTime','fEnd'].forEach(function(id){
-  $(id).addEventListener('input', updateDurView);
-  $(id).addEventListener('change', updateDurView);
+$('fTime').addEventListener('input', function(){
+  var start=$('fTime').value;
+  if(start && edit.pickMins>0 && (edit.endAuto || !$('fEnd').value)){
+    $('fEnd').value=addMin(start, edit.pickMins);
+    edit.endAuto=true;
+  }
+  updateDurView();
 });
+$('fTime').addEventListener('change', updateDurView);
+$('fEnd').addEventListener('input', function(){ edit.endAuto=false; updateDurView(); });
+$('fEnd').addEventListener('change', updateDurView);
 Array.prototype.forEach.call(document.querySelectorAll('[data-dur]'), function(b){
   b.addEventListener('click', function(){
     var start=$('fTime').value, err=$('formErr');
@@ -1963,12 +2282,13 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-dur]'), function(b
     }
     err.hidden=true;
     $('fEnd').value=addMin(start, Number(b.getAttribute('data-dur')));
+    edit.endAuto=false;
     updateDurView();
   });
 });
 var endClear=document.querySelector('[data-end-clear]');
 if(endClear){
-  endClear.addEventListener('click', function(){ $('fEnd').value=''; updateDurView(); });
+  endClear.addEventListener('click', function(){ $('fEnd').value=''; edit.endAuto=false; updateDurView(); });
 }
 
 /* 연락처 옆 전화·문자 · 고객 차트 */
@@ -2017,6 +2337,125 @@ function rememberPrice(p){
   list.unshift(p);
   metaSet('recentPrices', list.slice(0,6));
 }
+
+/* ---------- 서비스 메뉴에서 고르기 ---------- */
+var svcPick = { mode:'appt', cat:'전체', qty:{} };
+function serviceField(mode){ return mode==='tx' ? $('txService') : $('fService'); }
+function parseServiceText(text){
+  var qty={};
+  String(text||'').split('+').forEach(function(chunk){
+    chunk=chunk.trim();
+    if(!chunk) return;
+    var cnt=1;
+    var m=chunk.match(/^(.*?)\s*(?:×|x|\*)\s*(\d+)$/);
+    if(m){ chunk=m[1].trim(); cnt=Math.max(1,parseInt(m[2],10)||1); }
+    for(var i=0;i<SERVICE_MENU.length;i++){
+      if(SERVICE_MENU[i].n===chunk){ qty[i]=(qty[i]||0)+cnt; return; }
+    }
+  });
+  return qty;
+}
+function summarizeSvcPick(){
+  var count=0, price=0, mins=0, parts=[];
+  SERVICE_MENU.forEach(function(it,i){
+    var q=svcPick.qty[i]||0;
+    if(!q) return;
+    count+=q; price+=it.p*q; mins+=it.m*q;
+    parts.push(q>1 ? it.n+' ×'+q : it.n);
+  });
+  return {count:count, price:price, mins:mins, text:parts.join(' + ')};
+}
+function updateSvcSum(){
+  var s=summarizeSvcPick();
+  $('svcSum').innerHTML = s.count
+    ? '선택 '+s.count+'개 · '+s.mins+'분 · <span class="big">'+won(s.price)+'원</span>'
+    : '아직 고른 메뉴가 없어요';
+  $('svcApply').textContent = s.count ? '적용 · '+won(s.price)+'원' : '적용';
+}
+function renderSvcSheet(){
+  Array.prototype.forEach.call($('svcTabs').children,function(b){
+    b.classList.toggle('on', b.getAttribute('data-svccat')===svcPick.cat);
+  });
+  var html='', lastCat='';
+  SERVICE_MENU.forEach(function(it,i){
+    if(svcPick.cat!=='전체' && it.c!==svcPick.cat) return;
+    if(svcPick.cat==='전체' && it.c!==lastCat){
+      lastCat=it.c;
+      html+='<div class="svc-cat">'+(it.c==='손'?'손관리':'발관리')+'</div>';
+    }
+    var q=svcPick.qty[i]||0;
+    html+='<div class="svc-row'+(q?' on':'')+'">'+
+      '<button type="button" class="svc-main" data-svcrow="'+i+'">'+
+        '<span class="svc-name">'+esc(it.n)+'</span>'+
+        '<span class="svc-meta">'+won(it.p)+'원 · '+(it.m?it.m+'분':'시간 없음')+'</span>'+
+      '</button>'+
+      '<div class="svc-qty">'+
+        (q?'<button type="button" data-svcminus="'+i+'" aria-label="하나 빼기">−</button><span class="n">'+q+'</span>':'')+
+        '<button type="button" data-svcplus="'+i+'" aria-label="하나 더 담기">＋</button>'+
+      '</div></div>';
+  });
+  $('svcList').innerHTML=html;
+  updateSvcSum();
+}
+function openSvcSheet(mode){
+  svcPick.mode=mode;
+  svcPick.cat='전체';
+  svcPick.qty=parseServiceText(serviceField(mode).value);
+  $('svcWho').textContent = mode==='tx'
+    ? '고른 만큼 금액이 합쳐져요. 직접 적은 메뉴는 위 칸에서 고칠 수 있어요.'
+    : '고른 만큼 시간·금액이 합쳐져요. 직접 적은 메뉴는 위 칸에서 고칠 수 있어요.';
+  renderSvcSheet();
+  var body=document.querySelector('#sheetSvc .sheet-body'); if(body) body.scrollTop=0;
+  openSheet('sheetSvc');
+}
+function applySvcPick(){
+  var s=summarizeSvcPick();
+  if(!s.count){ closeSheet('sheetSvc'); return; }
+  if(svcPick.mode==='tx'){
+    $('txService').value=s.text;
+    setMoney('txAmount', s.price);
+    updateTxPreview();
+  }else{
+    $('fService').value=s.text;
+    setMoney('fAmount', s.price);
+    edit.pickMins=s.mins;
+    var start=$('fTime').value;
+    if(start && s.mins>0){
+      $('fEnd').value=addMin(start, s.mins);
+      edit.endAuto=true;
+    }
+    updateDurView();
+  }
+  closeSheet('sheetSvc');
+  toast('서비스 '+s.count+'개 · '+s.mins+'분 · '+won(s.price)+'원');
+}
+$('fSvcPick').addEventListener('click',function(){ openSvcSheet('appt'); });
+$('txSvcPick').addEventListener('click',function(){ openSvcSheet('tx'); });
+Array.prototype.forEach.call($('svcTabs').children,function(b){
+  b.addEventListener('click',function(){ svcPick.cat=b.getAttribute('data-svccat'); renderSvcSheet(); });
+});
+$('svcList').addEventListener('click',function(ev){
+  var t=ev.target;
+  var plus=t.closest?t.closest('[data-svcplus]'):null;
+  var minus=t.closest?t.closest('[data-svcminus]'):null;
+  var row=t.closest?t.closest('[data-svcrow]'):null;
+  if(plus){
+    var i=Number(plus.getAttribute('data-svcplus'));
+    svcPick.qty[i]=(svcPick.qty[i]||0)+1;
+  }else if(minus){
+    var j=Number(minus.getAttribute('data-svcminus'));
+    var n=(svcPick.qty[j]||0)-1;
+    if(n>0) svcPick.qty[j]=n; else delete svcPick.qty[j];
+  }else if(row){
+    var k=Number(row.getAttribute('data-svcrow'));
+    if(svcPick.qty[k]) delete svcPick.qty[k]; else svcPick.qty[k]=1;
+  }else{
+    return;
+  }
+  renderSvcSheet();
+});
+$('svcClear').addEventListener('click',function(){ svcPick.qty={}; renderSvcSheet(); });
+$('svcApply').addEventListener('click',applySvcPick);
 
 /* 이름 자동 채우기 */
 function showNameSuggest(){
@@ -2090,7 +2529,49 @@ function findOrCreateCustomer(name, phone){
   return rec.id;
 }
 
+/* ---------- 예약 상세 사진 ---------- */
+function renderApPhotos(){
+  var box=$('apPhotos');
+  box.innerHTML=photoTilesHTML(apEdit.photos);
+  $('apPhotoHint').hidden = !apEdit.photos.length;
+  hydratePhotos(box);
+  bindPhotoRemove(box, apEdit.photos, apEdit.removed, renderApPhotos);
+}
+$('apCam').addEventListener('click',function(){ $('apCamInput').click(); });
+$('apLib').addEventListener('click',function(){ $('apLibInput').click(); });
+$('apCamInput').addEventListener('change',function(e){
+  collectPhotoFiles(e.target.files, apEdit.photos, renderApPhotos);
+  e.target.value='';
+});
+$('apLibInput').addEventListener('change',function(e){
+  collectPhotoFiles(e.target.files, apEdit.photos, renderApPhotos);
+  e.target.value='';
+});
+function saveAppointmentPhotos(rec){
+  return storePhotos(apEdit.photos, {
+    customerId:rec.customerId, apptId:rec.id, recordId:null, date:rec.date, service:rec.service
+  }).then(function(ids){
+    purgePhotoIds(apEdit.removed);
+    ids.forEach(function(pid){
+      var m=getRec(P.photo,pid);
+      if(!m) return;
+      m.apptId=rec.id;
+      m.date=rec.date;
+      m.service=rec.service||'';
+      if(!m.customerId) m.customerId=rec.customerId;
+      putRec(P.photo,m);
+    });
+    var fresh=getRec(P.appointment,rec.id)||rec;
+    fresh.photoIds=ids;
+    putRec(P.appointment,fresh);
+    rec.photoIds=ids;
+    apEdit.photos=[]; apEdit.removed=[];
+    return ids;
+  });
+}
+
 $('sheetSave').addEventListener('click', function(){
+  if(photoBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
   var name=$('fName').value.trim();
   var date=$('fDate').value;
   var time=$('fTime').value;
@@ -2134,6 +2615,11 @@ $('sheetSave').addEventListener('click', function(){
   if(!$('screenCustomer').hidden && state.customerId===customerId) renderCustomerDetail();
   renderAll();
   toast(old?'예약을 고쳤어요':'예약을 넣었어요');
+  saveAppointmentPhotos(rec).then(function(){
+    renderAll();
+  }).catch(function(){
+    toast('예약은 저장했어요. 사진은 다시 붙여 주세요.');
+  });
 });
 
 $('sheetDelete').addEventListener('click', function(){
@@ -2413,50 +2899,13 @@ bindMoney('txAmount', updateTxPreview);
 
 function renderTxPhotos(){
   var box=$('txPhotos');
-  box.innerHTML=txEdit.photos.map(function(p,i){
-    var inner = p.isNew
-      ? '<img src="'+p.thumb+'" alt="">'
-      : '<img data-photo="'+esc(p.id)+'" alt="">';
-    return '<div class="fp">'+inner+'<button type="button" class="x" data-rmphoto="'+i+'" aria-label="사진 빼기">×</button></div>';
-  }).join('');
+  box.innerHTML=photoTilesHTML(txEdit.photos);
   $('txPhotoHint').hidden = !txEdit.photos.length;
   hydratePhotos(box);
-  Array.prototype.forEach.call(box.querySelectorAll('[data-rmphoto]'),function(b){
-    b.addEventListener('click',function(ev){
-      ev.stopPropagation();
-      var i=Number(b.getAttribute('data-rmphoto'));
-      var p=txEdit.photos[i];
-      if(!p) return;
-      if(!p.isNew) txEdit.removed=(txEdit.removed||[]).concat([p.id]);
-      txEdit.photos.splice(i,1);
-      renderTxPhotos();
-    });
-  });
+  bindPhotoRemove(box, txEdit.photos, txEdit.removed, renderTxPhotos);
 }
-var txBusy=false;
 function addPhotoFiles(fileList){
-  var files=Array.prototype.slice.call(fileList||[]).filter(function(f){
-    return f && /^image\//.test(f.type||'') ;
-  });
-  if(!files.length) return;
-  if(txBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
-  txBusy=true;
-  toast('사진 준비 중…');
-  var chain=Promise.resolve();
-  files.forEach(function(f){
-    chain=chain.then(function(){
-      return compressFile(f).then(function(out){
-        txEdit.photos.push({id:newId('ph'), isNew:true, thumb:out.thumb, full:out.full});
-        renderTxPhotos();
-      }).catch(function(){
-        toast('이 사진은 열 수 없어요. 다른 사진으로 해 보세요.');
-      });
-    });
-  });
-  chain.then(function(){
-    txBusy=false;
-    toast(txEdit.photos.length+'장 붙였어요');
-  });
+  collectPhotoFiles(fileList, txEdit.photos, renderTxPhotos);
 }
 $('txCam').addEventListener('click',function(){ $('txCamInput').click(); });
 $('txLib').addEventListener('click',function(){ $('txLibInput').click(); });
@@ -2504,7 +2953,7 @@ function saveTxPhotos(recordId, cid, date, service, memo){
 var txSaving=false;
 $('txSave').addEventListener('click', function(){
   if(txSaving) return;
-  if(txBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
+  if(photoBusy){ toast('사진을 준비하고 있어요. 잠깐만요'); return; }
   var service=$('txService').value.trim();
   var amt=num($('txAmount').value);
   var err=$('txErr');
