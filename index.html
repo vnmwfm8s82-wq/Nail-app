@@ -1615,7 +1615,7 @@ function renderWeek(){
         '<span class="wk-day">'+d.getDate()+'</span>'+
       '</button>'+
       '<div class="wk-sum'+(rev?'':' zero')+'">'+won(rev)+'</div>'+
-      (blocks||'<span class="wk-none">·</span>')+
+      blocks+
     '</div>';
   }
   $('weekGrid').innerHTML=html;
