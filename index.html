@@ -1833,7 +1833,7 @@ function wipeView(){
   if($('screenSettings')) $('screenSettings').hidden=true;
   if($('lightbox')) $('lightbox').hidden=true;
   state.customerId=null;
-  ['todayList','todayTx','dayList','custList','photoGrid','calGrid','weekGrid','custPaneLedger','custPanePhotos','custPaneAppts','todaySummary','todayNext','custName','custPhoneText','custMemo','custBalance','lbName','lbService','lbMemo','lbDate','lbAmount','photoCust'].forEach(function(id){
+  ['todayList','todayTx','dayList','custList','photoGrid','calGrid','weekGrid','custPaneLedger','custPanePhotos','custPaneAppts','todaySummary','todayNext','todayTxSum','weekSum','custCount','photoCount','custName','custPhoneText','custMemo','custBalance','lbName','lbService','lbMemo','lbDate','lbAmount','photoCust'].forEach(function(id){
     var el=$(id); if(!el) return;
     if(el.tagName==='UL'||el.tagName==='DIV'||el.tagName==='P'||el.tagName==='SPAN'||el.tagName==='H2'||el.tagName==='EM'){ el.innerHTML=''; }
   });
