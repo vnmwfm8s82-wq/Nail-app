@@ -686,9 +686,92 @@ input,textarea,select{font-family:inherit;font-size:17px}
 .tab svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--mint-deep)}
 .tab.on svg{stroke-width:2}
+
+/* ---------- 설정 버튼 ---------- */
+.gear{
+  position:fixed;z-index:35;top:calc(env(safe-area-inset-top) + 8px);right:14px;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--ink-soft);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:var(--shadow);
+}
+.gear:active{transform:translateY(1px)}
+
+/* ---------- 잠금 화면 ---------- */
+.lock{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rose-soft) 92%,var(--bg)) 0%,var(--bg) 62%);
+  padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 22px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.lock-inner{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto}
+.lock-mark{
+  width:64px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:31px;
+  background:linear-gradient(140deg,#FBE3EA,#F7CDD9);box-shadow:0 8px 22px rgba(190,110,135,.22);
+}
+@media (prefers-color-scheme:dark){.lock-mark{background:linear-gradient(140deg,#3E2B31,#523640)}}
+.lock-title{font-family:var(--font-display);font-size:26px;letter-spacing:-.3px;margin-top:2px}
+.lock-sub{margin:0;font-size:15px;color:var(--ink-soft);font-weight:700;text-align:center;line-height:1.45;min-height:22px}
+.dots{display:flex;gap:12px;height:18px;align-items:center;justify-content:center;margin:2px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.8px solid color-mix(in srgb,var(--ink-soft) 55%,transparent);display:block;transition:transform .12s,background .12s}
+.dots i.on{background:var(--mint);border-color:var(--mint);transform:scale(1.12)}
+.lock.shake .dots{animation:shake .38s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.lock-msg{margin:0;min-height:20px;font-size:14px;font-weight:800;color:var(--danger);text-align:center;line-height:1.4}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin-top:2px}
+.keypad button{
+  min-height:60px;border-radius:19px;border:1px solid var(--line);background:var(--card);
+  font-family:var(--font-num);font-size:27px;font-weight:600;color:var(--ink);cursor:pointer;
+  box-shadow:0 1px 4px rgba(140,100,95,.06);
+}
+.keypad button:active{background:var(--mint-soft);color:var(--mint-deep);transform:translateY(1px)}
+.keypad button.blank{visibility:hidden}
+.lock-ok{min-height:56px;border-radius:18px;font-size:18px}
+.lock-ok:disabled{opacity:.45}
+.lock-foot{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.55}
+
+/* ---------- 설정 화면 ---------- */
+.set-title{font-family:var(--font-display);font-size:20px;flex:1;text-align:center}
+.sec-card{
+  background:linear-gradient(160deg,var(--mint-soft),var(--card) 68%);
+  border:1px solid color-mix(in srgb,var(--mint) 26%,var(--line));border-radius:22px;padding:15px 16px;margin:4px 0 6px;box-shadow:var(--shadow);
+}
+.sec-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sec-shield{width:38px;height:38px;border-radius:13px;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+@media (prefers-color-scheme:dark){.sec-shield{color:#10221D}}
+.sec-top b{display:block;font-size:17px;font-weight:800}
+.sec-top small{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.sec-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sec-rows li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed color-mix(in srgb,var(--mint) 22%,var(--line))}
+.sec-rows li:first-child{border-top:0}
+.sec-rows span{font-size:13.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.sec-rows b{font-size:13.5px;font-weight:800;text-align:right}
+.set-h{font-family:var(--font-display);font-size:17px;margin:22px 4px 8px;color:var(--ink)}
+.set-btn{
+  display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;min-height:60px;justify-content:center;
+  padding:12px 15px;margin-bottom:8px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);
+}
+.set-btn small{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.4}
+.set-btn:active{background:var(--line-soft)}
+.set-btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}
+.set-note{margin:2px 4px 8px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.set-note b{color:var(--ink)}
+.dl-link{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-radius:16px;padding:0 14px;
+  background:var(--mint);color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;margin:4px 0 10px;line-height:1.35;
+}
+@media (prefers-color-scheme:dark){.dl-link{color:#0E1F1B}}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.seg3 button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink-soft);cursor:pointer}
+.seg3 button.on{background:var(--mint);border-color:var(--mint);color:#fff}
+@media (prefers-color-scheme:dark){.seg3 button.on{color:#0E1F1B}}
+.pin-input{letter-spacing:.35em;font-family:var(--font-num);font-size:24px!important;text-align:center}
 </style>
 </head>
 <body>
+
+<button class="gear" id="btnSettings" aria-label="설정" type="button">⚙️</button>
 
 <!-- ============ 오늘 ============ -->
 <section id="view-today" class="wrap view">
@@ -1165,6 +1248,134 @@ input,textarea,select{font-family:inherit;font-size:17px}
   <button id="toastUndo" hidden>실행 취소</button>
 </div>
 
+<!-- ============ 설정 ============ -->
+<div class="screen" id="screenSettings" hidden>
+  <div class="screen-inner">
+    <div class="screen-head">
+      <button class="back" id="setBack">‹ 닫기</button>
+      <span class="set-title">설정</span>
+      <span style="width:56px"></span>
+    </div>
+
+    <div class="sec-card">
+      <div class="sec-top">
+        <div class="sec-shield">🔒</div>
+        <div>
+          <b>보안 상태</b>
+          <small>장부는 이 아이폰 안에서만 열려요</small>
+        </div>
+      </div>
+      <ul class="sec-rows">
+        <li><span>저장 위치</span><b>이 아이폰 내부 전용</b></li>
+        <li><span>암호화</span><b id="secEnc">AES-256-GCM</b></li>
+        <li><span>잠금 열쇠</span><b id="secIter">PIN · PBKDF2</b></li>
+        <li><span>외부 전송</span><b>0건</b></li>
+        <li><span>마지막 백업</span><b id="secLastBackup">아직 없음</b></li>
+        <li><span>보관 중</span><b id="secCounts">고객 0명 · 예약 0건 · 사진 0장</b></li>
+      </ul>
+    </div>
+
+    <h3 class="set-h">잠금</h3>
+    <div class="seg3" id="lockMinSeg">
+      <button type="button" data-lockmin="0">바로 잠금</button>
+      <button type="button" data-lockmin="1">1분 뒤</button>
+      <button type="button" data-lockmin="5">5분 뒤</button>
+    </div>
+    <p class="set-note">앱을 다시 열면 늘 PIN을 물어봐요. 위 시간은 앱을 잠깐 벗어났다 돌아왔을 때 잠기는 시간이에요.</p>
+
+    <h3 class="set-h">백업</h3>
+    <button class="set-btn" id="btnExport" type="button">📤 암호화 백업 내보내기<small>고객 · 예약 · 시술 · 회원권 · 사진 전부를 한 파일로</small></button>
+    <button class="set-btn" id="btnRestore" type="button">📥 백업에서 복구하기<small>지금 데이터가 백업 파일로 교체돼요</small></button>
+    <a class="dl-link" id="bkLink" hidden download>📥 백업 파일 저장하기</a>
+    <p class="set-note" id="bkStatus" hidden></p>
+    <input type="file" id="bkFile" accept=".nailbackup,.json,application/json" hidden>
+
+    <h3 class="set-h">PIN</h3>
+    <button class="set-btn" id="btnChangePin" type="button">🔑 PIN 바꾸기<small>숫자 4~8자리 · 바꾸면 저장된 데이터를 새 열쇠로 다시 잠가요</small></button>
+
+    <h3 class="set-h">위험 구역</h3>
+    <button class="set-btn danger" id="btnReset" type="button">🗑 전체 초기화<small>모든 데이터를 이 기기에서 완전히 삭제해요</small></button>
+    <p class="set-note">초기화하면 고객·예약·시술·회원권·사진이 <b>완전히 삭제</b>되고, <b>백업 파일이 없으면 되돌릴 수 없어요.</b></p>
+    <p class="set-note" style="margin-top:16px;opacity:.8">데이터는 외부 서버로 보내지 않아요 · 네일 예약장부 2.0</p>
+  </div>
+</div>
+
+<!-- ============ PIN 바꾸기 시트 ============ -->
+<div class="sheet-wrap" id="sheetPinChange" hidden>
+  <div class="sheet-bg" data-close="sheetPinChange"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <h2>PIN 바꾸기</h2>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="pinCur">지금 PIN</label>
+        <input class="pin-input" id="pinCur" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pinNew">새 PIN (숫자 4~8자리)</label>
+        <input class="pin-input" id="pinNew" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pinNew2">새 PIN 한 번 더</label>
+        <input class="pin-input" id="pinNew2" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      </div>
+      <p class="err" id="pinErr" hidden></p>
+      <p class="set-note">PIN을 바꾸면 이 기기의 모든 데이터를 새 PIN 열쇠로 다시 잠가요. 예전에 만든 백업 파일은 그때 쓴 PIN으로만 열 수 있어요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-primary" id="pinSave">바꾸기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 백업 PIN 시트 ============ -->
+<div class="sheet-wrap" id="sheetBkPin" hidden>
+  <div class="sheet-bg" id="bkPinBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <h2>백업 PIN</h2>
+    <p class="who">이 백업은 다른 PIN으로 만들었어요. 그때 쓴 PIN을 넣어 주세요.</p>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="bkPinInput">백업을 만들 때 쓴 PIN</label>
+        <input class="pin-input" id="bkPinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      </div>
+      <p class="err" id="bkPinErr" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-ghost" id="bkPinCancel">그만두기</button>
+      <button class="btn-primary" id="bkPinOk">열기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 잠금 화면 ============ -->
+<div class="lock" id="lockScreen">
+  <div class="lock-inner">
+    <div class="lock-mark">💅</div>
+    <h1 class="lock-title">네일 예약장부</h1>
+    <p class="lock-sub" id="lockSub">PIN을 넣어 주세요</p>
+    <div class="dots" id="lockDots"></div>
+    <p class="lock-msg" id="lockMsg"></p>
+    <div class="keypad" id="keypad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" class="blank" tabindex="-1">·</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k="del" aria-label="지우기">⌫</button>
+    </div>
+    <button class="btn-primary lock-ok" id="lockOk" type="button">확인</button>
+    <p class="lock-foot" id="lockFoot">이 장부는 이 아이폰 안에만 AES-256-GCM으로 암호화해 저장돼요.</p>
+  </div>
+</div>
+
 <!-- ============ 탭 ============ -->
 <nav class="tabbar">
   <div class="tabbar-inner">
@@ -1298,48 +1509,641 @@ function agoText(ds){
 var IC_CALL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.4h2.9l1.4 3.6-2 1.4a12.6 12.6 0 0 0 6.7 6.7l1.4-2 3.6 1.4v2.9a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.2Z"/></svg>';
 var IC_SMS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 5.4h15.6v11.2H9.6L4.2 20.2z"/><path d="M8.4 9.4h7.2M8.4 12.6h4.6"/></svg>';
 
-/* ---------- 저장소 ---------- */
-function keysWith(prefix){
+/* ---------- 암호 (Web Crypto · AES-256-GCM) ---------- */
+var PBKDF2_ITER = 150000;
+var PK = {pin:'nail.sec.pin', guard:'nail.sec.guard', timeout:'nail.pref.lockMin', backup:'nail.pref.lastBackup', ver:'nail.sec.ver'};
+var ENC = new TextEncoder(), DEC = new TextDecoder();
+function cryptoOk(){ return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues); }
+function b64(buf){
+  var b = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf);
+  var s='', CH=0x8000;
+  for(var i=0;i<b.length;i+=CH) s += String.fromCharCode.apply(null, b.subarray(i,i+CH));
+  return btoa(s);
+}
+function ub64(s){
+  var bin = atob(String(s||'')), b = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
+  return b;
+}
+function randB64(n){ return b64(window.crypto.getRandomValues(new Uint8Array(n))); }
+
+/* PIN → PBKDF2 → (앞 32바이트 = AES-256 열쇠, 뒤 32바이트 = 맞는지 확인하는 열쇠) */
+function deriveKey(pin, saltB64, iter){
+  return crypto.subtle.importKey('raw', ENC.encode(String(pin)), 'PBKDF2', false, ['deriveBits'])
+    .then(function(base){
+      return crypto.subtle.deriveBits({name:'PBKDF2', salt:ub64(saltB64), iterations:Number(iter)||PBKDF2_ITER, hash:'SHA-256'}, base, 512);
+    })
+    .then(function(bits){
+      var all = new Uint8Array(bits);
+      return crypto.subtle.importKey('raw', all.slice(0,32), {name:'AES-GCM'}, false, ['encrypt','decrypt'])
+        .then(function(k){ return {key:k, check:b64(all.slice(32,64))}; });
+    });
+}
+function encWith(key, text){
+  var iv = window.crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, ENC.encode(String(text))).then(function(ct){
+    return JSON.stringify({v:1, iv:b64(iv), ct:b64(ct)});
+  });
+}
+function decWith(key, raw){
+  return new Promise(function(resolve, reject){
+    var o = null;
+    try{ o = JSON.parse(raw); }catch(e){}
+    if(!o || o.v!==1 || !o.iv || !o.ct){ reject(new Error('not-encrypted')); return; }
+    crypto.subtle.decrypt({name:'AES-GCM', iv:ub64(o.iv)}, key, ub64(o.ct))
+      .then(function(pt){ resolve(DEC.decode(pt)); }, reject);
+  });
+}
+
+/* ---------- 저장소 ----------
+   디스크(localStorage)에는 암호문만 둠니다. 잠금이 풀린 동안만 MEM 에 평문이 있고, 잠그면 비웁니다.
+   열쇠는 PIN 에서 파생한 AES-256-GCM 키입니다. */
+var MEM = null, dataKey = null;
+var writeChain = Promise.resolve();
+
+function isDataKey(k){
+  if(!k || k.indexOf('nail.')!==0) return false;
+  if(k.indexOf('nail.sec.')===0 || k.indexOf('nail.pref.')===0) return false;
+  return true;
+}
+function dataKeys(){
   var out=[];
-  for(var i=0;i<localStorage.length;i++){
-    var k=localStorage.key(i);
-    if(k && k.indexOf(prefix)===0) out.push(k);
-  }
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(isDataKey(k)) out.push(k); }
   return out;
 }
+function clone(v){ try{ return JSON.parse(JSON.stringify(v)); }catch(e){ return v; } }
+function clearCaches(){ cacheAppts=null; cacheCusts=null; cacheRecords=null; cachePhotos=null; }
+
 function readAll(prefix){
   var out=[];
-  keysWith(prefix).forEach(function(k){
-    try{
-      var v=JSON.parse(localStorage.getItem(k));
-      if(v && typeof v==='object'){ if(!v.id) v.id=k.slice(prefix.length); out.push(v); }
-    }catch(e){}
+  if(!MEM) return out;
+  Object.keys(MEM).forEach(function(k){
+    if(k.indexOf(prefix)!==0) return;
+    var v=MEM[k];
+    if(v && typeof v==='object'){ if(!v.id) v.id=k.slice(prefix.length); out.push(clone(v)); }
   });
   return out;
 }
 function getRec(prefix,id){
-  try{ return JSON.parse(localStorage.getItem(prefix+id)); }catch(e){ return null; }
+  if(!MEM) return null;
+  var v=MEM[prefix+id];
+  return v ? clone(v) : null;
 }
 function putRec(prefix,rec){
-  try{ localStorage.setItem(prefix+rec.id, JSON.stringify(rec)); }
-  catch(e){ storageFail(); }
-  cacheAppts=null; cacheCusts=null; cacheRecords=null; cachePhotos=null;
+  if(!MEM || !rec || !rec.id) return;
+  MEM[prefix+rec.id] = clone(rec);
+  clearCaches();
+  queueSet(prefix+rec.id, rec);
 }
 function delRec(prefix,id){
-  try{ localStorage.removeItem(prefix+id); }catch(e){ storageFail(); }
-  cacheAppts=null; cacheCusts=null; cacheRecords=null; cachePhotos=null;
+  if(!MEM) return;
+  delete MEM[prefix+id];
+  clearCaches();
+  queueDel(prefix+id);
+}
+function metaGet(name, fallback){
+  if(!MEM) return fallback;
+  var v = MEM[P.meta+name];
+  return (v===null||v===undefined) ? fallback : clone(v);
+}
+function metaSet(name, value){
+  if(!MEM) return;
+  MEM[P.meta+name] = clone(value);
+  queueSet(P.meta+name, value);
+}
+function queueSet(key, val){
+  var snap;
+  try{ snap = JSON.stringify(val); }catch(e){ return writeChain; }
+  writeChain = writeChain.then(function(){
+    if(!dataKey) return;
+    return encWith(dataKey, snap).then(function(out){
+      try{ localStorage.setItem(key, out); }catch(e){ storageFail(); }
+    });
+  }).catch(function(){});
+  return writeChain;
+}
+function queueDel(key){
+  writeChain = writeChain.then(function(){ try{ localStorage.removeItem(key); }catch(e){} }).catch(function(){});
+  return writeChain;
 }
 
-function metaGet(name, fallback){
-  try{ var v=JSON.parse(localStorage.getItem(P.meta+name)); return v===null||v===undefined?fallback:v; }
-  catch(e){ return fallback; }
-}
-function metaSet(name, value){ try{ localStorage.setItem(P.meta+name, JSON.stringify(value)); }catch(e){ storageFail(); } }
 var storageWarned=false;
 function storageFail(){
   if(storageWarned) return;
   storageWarned=true;
   toast('여기서는 저장이 안 돼요. 휴대폰 앱에서 열어 주세요.');
+}
+
+/* ---------- 잠금 상태 ---------- */
+var LOCK = {mode:'setup', step:1, first:'', buf:'', busy:false, timer:null};
+var hiddenAt = 0, pickerAt = 0;
+
+function secRec(){ try{ return JSON.parse(localStorage.getItem(PK.pin)); }catch(e){ return null; } }
+function saveSec(rec){ try{ localStorage.setItem(PK.pin, JSON.stringify(rec)); }catch(e){} }
+function guardRec(){
+  try{ var g=JSON.parse(localStorage.getItem(PK.guard)); return (g&&typeof g==='object')?g:{fails:0,until:0}; }
+  catch(e){ return {fails:0,until:0}; }
+}
+function saveGuard(g){ try{ localStorage.setItem(PK.guard, JSON.stringify(g)); }catch(e){} }
+function prefGet(k, f){ try{ var v=localStorage.getItem(k); return v===null?f:JSON.parse(v); }catch(e){ return f; } }
+function prefSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lockMinutes(){ var v=Number(prefGet(PK.timeout, 1)); return (v===0||v===1||v===5)?v:1; }
+
+/* 디스크의 암호문을 풀어 MEM 에 올립니다. 예전 평문이 있으면 그대로 읽고 곷바로 다시 암호화합니다. */
+function loadAll(){
+  MEM = {};
+  var keys = dataKeys(), legacy = [];
+  return Promise.all(keys.map(function(k){
+    var raw = localStorage.getItem(k) || '';
+    return decWith(dataKey, raw).then(function(txt){
+      try{ MEM[k]=JSON.parse(txt); }catch(e){}
+    }).catch(function(){
+      try{ MEM[k]=JSON.parse(raw); legacy.push(k); }catch(e){}
+    });
+  })).then(function(){
+    clearCaches();
+    legacy.forEach(function(k){ queueSet(k, MEM[k]); });
+    return legacy.length;
+  });
+}
+function checkPin(pin){
+  var sec=secRec();
+  if(!sec) return Promise.resolve(false);
+  return deriveKey(pin, sec.salt, sec.iter).then(function(r){ return r.check===sec.check; });
+}
+function tryUnlock(pin){
+  var sec=secRec();
+  if(!sec) return Promise.resolve(false);
+  return deriveKey(pin, sec.salt, sec.iter).then(function(r){
+    if(r.check!==sec.check) return false;
+    dataKey = r.key;
+    return loadAll().then(function(){ return true; });
+  });
+}
+
+/* ---------- 잠금 화면 ---------- */
+function lockSub(t){ $('lockSub').textContent = t; }
+function lockMsg(t, shake){
+  $('lockMsg').textContent = t||'';
+  if(shake){
+    var l=$('lockScreen');
+    l.classList.remove('shake'); void l.offsetWidth; l.classList.add('shake');
+  }
+}
+function lockSlots(){
+  var n=4;
+  if(LOCK.mode==='unlock'){ var s=secRec(); n=(s&&s.len)?Number(s.len):4; }
+  n=Math.max(n, LOCK.buf.length);
+  var h='';
+  for(var i=0;i<n;i++) h+='<i class="'+(i<LOCK.buf.length?'on':'')+'"></i>';
+  $('lockDots').innerHTML=h;
+}
+function setPadDisabled(dis){
+  var pad=$('keypad'), ok=$('lockOk');
+  pad.style.opacity = dis?'0.35':'';
+  pad.style.pointerEvents = dis?'none':'';
+  ok.disabled = !!dis;
+}
+function showLock(mode){
+  LOCK.mode=mode; LOCK.step=1; LOCK.first=''; LOCK.buf=''; LOCK.busy=false;
+  clearTimeout(LOCK.timer);
+  $('lockScreen').hidden=false;
+  document.body.classList.add('lock');
+  lockMsg('');
+  if(mode==='nocrypto'){
+    $('keypad').hidden=true; $('lockOk').hidden=true;
+    lockSub('이 브라우저에서는 암호화 저장을 쓸 수 없어요');
+    $('lockMsg').textContent='휴대폰의 Pickle 앱에서 열어 주세요.';
+    $('lockDots').innerHTML='';
+    $('lockFoot').textContent='암호화 없이 장부를 여는 일은 없어요.';
+    return;
+  }
+  $('keypad').hidden=false; $('lockOk').hidden=false;
+  if(mode==='setup'){
+    lockSub('쓰실 PIN을 정해 주세요');
+    $('lockFoot').textContent='숫자 4자리 이상. 이 PIN이 장부를 잠그는 열쇠가 돼요.';
+  }else{
+    lockSub('PIN을 넣어 주세요');
+    $('lockFoot').textContent='PIN을 잊으면 되살릴 수 없어요. 설정에서 백업 파일을 꼭 챙겨 두세요.';
+  }
+  lockSlots();
+  setPadDisabled(false);
+  if(mode==='unlock'){ var g=guardRec(); if(g.until>Date.now()) lockCooldown(); }
+}
+function lockCooldown(){
+  var g=guardRec();
+  var left=Math.ceil(((g.until||0)-Date.now())/1000);
+  if(left<=0){
+    setPadDisabled(false); lockMsg(''); lockSub('PIN을 넣어 주세요');
+    if(LOCK.mode==='unlock'){ LOCK.buf=''; lockSlots(); }
+    return;
+  }
+  setPadDisabled(true);
+  lockMsg('잘못 넣어 잠시 잠갔어요. '+left+'초 뒤에 다시 해 주세요');
+  clearTimeout(LOCK.timer);
+  LOCK.timer = setTimeout(lockCooldown, 500);
+}
+function keypadKey(k){
+  if(LOCK.busy) return;
+  var g=guardRec();
+  if(g.until>Date.now()) { lockCooldown(); return; }
+  if(k==='del'){ LOCK.buf=LOCK.buf.slice(0,-1); lockSlots(); return; }
+  if(LOCK.buf.length>=8) return;
+  LOCK.buf += String(k);
+  lockSlots(); lockMsg('');
+  if(LOCK.mode==='unlock'){
+    var s=secRec();
+    if(s && s.len && LOCK.buf.length>=Number(s.len)) lockSubmit();
+  }
+}
+function lockSubmit(){
+  if(LOCK.busy) return;
+  var pin = LOCK.buf;
+  if(LOCK.mode==='setup'){
+    if(LOCK.step===1){
+      if(!/^[0-9]{4,8}$/.test(pin)){ lockMsg('숫자 4자리 이상으로 정해 주세요', true); LOCK.buf=''; lockSlots(); return; }
+      LOCK.first=pin; LOCK.step=2; LOCK.buf=''; lockSlots();
+      lockSub('한 번 더 넣어 주세요'); lockMsg('');
+      return;
+    }
+    if(pin!==LOCK.first){
+      LOCK.step=1; LOCK.first=''; LOCK.buf=''; lockSlots();
+      lockSub('쓰실 PIN을 정해 주세요');
+      lockMsg('두 번 넣은 PIN이 달라요. 처음부터 다시 해 주세요', true);
+      return;
+    }
+    createPin(pin);
+    return;
+  }
+  if(!/^[0-9]{4,8}$/.test(pin)){ lockMsg('PIN을 넣어 주세요', true); LOCK.buf=''; lockSlots(); return; }
+  LOCK.busy=true;
+  setPadDisabled(true);
+  lockSub('확인 중…'); lockMsg('');
+  tryUnlock(pin).then(function(ok){
+    LOCK.busy=false; setPadDisabled(false);
+    if(ok){ finishUnlock(); return; }
+    var g=guardRec();
+    g.fails=(Number(g.fails)||0)+1;
+    if(g.fails>=5){ g.fails=0; g.until=Date.now()+30000; saveGuard(g); lockCooldown(); return; }
+    saveGuard(g);
+    LOCK.buf=''; lockSlots();
+    lockSub('PIN을 넣어 주세요');
+    lockMsg('PIN이 맞지 않아요 · '+(5-g.fails)+'번 더 넣을 수 있어요', true);
+  }).catch(function(){
+    LOCK.busy=false; setPadDisabled(false);
+    LOCK.buf=''; lockSlots();
+    lockMsg('확인하지 못했어요. 다시 해 주세요', true);
+  });
+}
+function createPin(pin){
+  LOCK.busy=true; setPadDisabled(true); lockSub('장부를 잠그는 중…');
+  var salt = randB64(16);
+  deriveKey(pin, salt, PBKDF2_ITER).then(function(r){
+    dataKey = r.key;
+    saveSec({v:1, salt:salt, iter:PBKDF2_ITER, check:r.check, len:pin.length, createdAt:nowISO()});
+    return loadAll();
+  }).then(function(migrated){
+    LOCK.busy=false; setPadDisabled(false);
+    finishUnlock();
+    toast(migrated ? ('기존 장부 '+migrated+'건을 암호화했어요') : 'PIN을 정했어요');
+  }).catch(function(){
+    LOCK.busy=false; setPadDisabled(false);
+    LOCK.step=1; LOCK.first=''; LOCK.buf=''; lockSlots();
+    lockMsg('잠금을 걸지 못했어요. 다시 해 보세요', true);
+  });
+}
+function finishUnlock(){
+  var g=guardRec(); g.fails=0; g.until=0; saveGuard(g);
+  $('lockScreen').hidden=true;
+  document.body.classList.remove('lock');
+  clearCaches();
+  renderAll();
+  migrateIdb();
+}
+function lockApp(){
+  if(!secRec()){ showLock('setup'); return; }
+  MEM=null; dataKey=null; thumbCache={}; fullCache={}; clearCaches();
+  LOCK.busy=false;
+  wipeView();
+  showLock('unlock');
+}
+function wipeView(){
+  Array.prototype.forEach.call(document.querySelectorAll('.sheet-wrap'), function(el){ el.hidden=true; });
+  if($('screenCustomer')) $('screenCustomer').hidden=true;
+  if($('screenSettings')) $('screenSettings').hidden=true;
+  if($('lightbox')) $('lightbox').hidden=true;
+  state.customerId=null;
+  ['todayList','todayTx','dayList','custList','photoGrid','calGrid','weekGrid','custPaneLedger','custPanePhotos','custPaneAppts','todaySummary','todayNext','custName','custPhoneText','custMemo','custBalance','lbName','lbService','lbMemo','lbDate','lbAmount','photoCust'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    if(el.tagName==='UL'||el.tagName==='DIV'||el.tagName==='P'||el.tagName==='SPAN'||el.tagName==='H2'||el.tagName==='EM'){ el.innerHTML=''; }
+  });
+  var lb=$('lbImg'); if(lb) lb.removeAttribute('src');
+  var sel=$('photoCust'); if(sel) sel.innerHTML='<option value="">전체 고객</option>';
+}
+function migrateIdb(){
+  if(!dataKey) return Promise.resolve(0);
+  return idbAllRaw().then(function(rows){
+    var legacy=(rows||[]).filter(function(r){ return !(r && r.v===1 && r.ct); });
+    if(!legacy.length) return 0;
+    var chain=Promise.resolve();
+    legacy.forEach(function(r){
+      chain = chain.then(function(){
+        return idbPutWith(dataKey, r.id, {thumb:r.thumb, full:r.full, createdAt:r.createdAt}).catch(function(){});
+      });
+    });
+    return chain.then(function(){ return legacy.length; });
+  }).catch(function(){ return 0; });
+}
+
+$('keypad').addEventListener('click', function(ev){
+  var b = ev.target.closest ? ev.target.closest('[data-k]') : null;
+  if(!b) return;
+  keypadKey(b.getAttribute('data-k'));
+});
+$('lockOk').addEventListener('click', lockSubmit);
+document.addEventListener('keydown', function(ev){
+  if($('lockScreen').hidden) return;
+  if(/^[0-9]$/.test(ev.key)){ keypadKey(ev.key); ev.preventDefault(); }
+  else if(ev.key==='Backspace'){ keypadKey('del'); ev.preventDefault(); }
+  else if(ev.key==='Enter'){ lockSubmit(); ev.preventDefault(); }
+});
+
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState==='hidden'){ hiddenAt=Date.now(); return; }
+  if(!$('lockScreen').hidden) return;
+  if(pickerAt && Date.now()-pickerAt < 180000){ hiddenAt=0; pickerAt=0; return; }
+  if(!hiddenAt) return;
+  var gap = Date.now()-hiddenAt, m=lockMinutes();
+  hiddenAt=0;
+  if(gap >= (m===0 ? 1500 : m*60000)) lockApp();
+});
+/* 사진·파일 고르는 창을 여는 동안에는 잠그지 않습니다. */
+['apCam','apLib','ppCam','ppLib','txCam','txLib','bkFile','btnRestore'].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener('click', function(){ pickerAt=Date.now(); });
+});
+
+/* ---------- 설정 · 보안 상태 ---------- */
+function fmtStamp(ts){
+  var n=Number(ts); if(!n) return '아직 없음';
+  var d=new Date(n); if(isNaN(d.getTime())) return '아직 없음';
+  return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function renderSettings(){
+  var sec=secRec();
+  if($('secLastBackup')) $('secLastBackup').textContent = fmtStamp(prefGet(PK.backup, 0));
+  if($('secCounts')) $('secCounts').textContent = '고객 '+customers().length+'명 · 예약 '+appointments().length+'건 · 사진 '+photoMetas().length+'장';
+  if($('secEnc')) $('secEnc').textContent = 'AES-256-GCM';
+  if($('secIter')) $('secIter').textContent = 'PIN · PBKDF2 '+Number((sec&&sec.iter)||PBKDF2_ITER).toLocaleString('ko-KR')+'회';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lockmin]'), function(b){
+    b.classList.toggle('on', Number(b.getAttribute('data-lockmin'))===lockMinutes());
+  });
+}
+function openSettings(){
+  if(!$('lockScreen').hidden) return;
+  renderSettings();
+  $('screenSettings').hidden=false;
+  document.body.classList.add('lock');
+  $('screenSettings').scrollTop=0;
+}
+function closeSettings(){
+  $('screenSettings').hidden=true;
+  if(!document.querySelector('.sheet-wrap:not([hidden])') && $('lightbox').hidden) document.body.classList.remove('lock');
+}
+$('btnSettings').addEventListener('click', openSettings);
+$('setBack').addEventListener('click', closeSettings);
+Array.prototype.forEach.call(document.querySelectorAll('[data-lockmin]'), function(b){
+  b.addEventListener('click', function(){
+    var v=Number(b.getAttribute('data-lockmin'));
+    prefSet(PK.timeout, v);
+    renderSettings();
+    toast(v===0 ? '앱을 벗어나면 바로 잠가요' : ('앱을 '+v+'분 벗어나면 잠가요'));
+  });
+});
+
+/* ---------- 백업 / 복구 ---------- */
+var bkUrl=null, restoreEnv=null, bkEnv=null, bkPinResolve=null;
+function setBtnBusy(btn, busy, txt){
+  if(!btn) return;
+  if(busy){ btn.setAttribute('data-orig', btn.innerHTML); btn.disabled=true; btn.style.opacity='.6'; if(txt) btn.textContent=txt; }
+  else { btn.disabled=false; btn.style.opacity=''; if(btn.getAttribute('data-orig')) btn.innerHTML=btn.getAttribute('data-orig'); }
+}
+function collectBackup(){
+  var out={customers:[], appointments:[], records:[], memberships:[], photoMetas:[], meta:{}, photos:[]};
+  out.customers = readAll(P.customer);
+  out.appointments = readAll(P.appointment);
+  out.records = readAll(P.record);
+  out.memberships = readAll(P.membership);
+  out.photoMetas = readAll(P.photo);
+  Object.keys(MEM||{}).forEach(function(k){ if(k.indexOf(P.meta)===0) out.meta[k.slice(P.meta.length)] = clone(MEM[k]); });
+  var metas = out.photoMetas.slice();
+  return Promise.all(metas.map(function(m){
+    return idbGet(m.id).then(function(row){
+      if(row && (row.thumb||row.full)) return {id:m.id, thumb:row.thumb||'', full:row.full||'', createdAt:row.createdAt||m.createdAt||''};
+      if(m.full||m.thumb) return {id:m.id, thumb:m.thumb||'', full:m.full||'', createdAt:m.createdAt||''};
+      return null;
+    }).catch(function(){
+      return (m.full||m.thumb) ? {id:m.id, thumb:m.thumb||'', full:m.full||'', createdAt:m.createdAt||''} : null;
+    });
+  })).then(function(rows){ out.photos = rows.filter(Boolean); return out; });
+}
+function exportBackup(){
+  if(!MEM || !dataKey){ toast('잠금을 풀어야 백업할 수 있어요'); return; }
+  var btn=$('btnExport');
+  setBtnBusy(btn, true, '백업 만드는 중…');
+  collectBackup().then(function(data){
+    var payload = JSON.stringify({app:'nail-book', v:1, generatedAt:nowISO(), data:data});
+    var sec = secRec() || {salt:randB64(16), iter:PBKDF2_ITER, check:''};
+    return encWith(dataKey, payload).then(function(envStr){
+      var env = JSON.parse(envStr);
+      var file = {
+        app:'nail-book', fmt:'nailbackup', v:1, generatedAt:nowISO(),
+        kdf:{salt:sec.salt, iter:sec.iter||PBKDF2_ITER, check:sec.check||''},
+        iv:env.iv, ct:env.ct,
+        counts:{customers:data.customers.length, appointments:data.appointments.length, photos:data.photos.length}
+      };
+      var blob = new Blob([JSON.stringify(file)], {type:'application/json'});
+      if(bkUrl){ try{ URL.revokeObjectURL(bkUrl); }catch(e){} }
+      bkUrl = URL.createObjectURL(blob);
+      var name = '네일예약장부-백업-'+todayStr()+'.nailbackup';
+      var a = $('bkLink');
+      a.href = bkUrl; a.download = name; a.hidden = false;
+      a.textContent = '📥 '+name+' — 저장하려면 탭';
+      prefSet(PK.backup, Date.now());
+      $('bkStatus').hidden=false;
+      $('bkStatus').innerHTML = '백업 파일을 만들었어요 · 고객 <b>'+data.customers.length+'명</b> · 예약 <b>'+data.appointments.length+'건</b> · 사진 <b>'+data.photos.length+'장</b><br>이 파일은 지금 PIN으로만 열려요.';
+      renderSettings();
+      try{ a.click(); }catch(e){}
+      toast('암호화 백업 파일을 만들었어요');
+    });
+  }).catch(function(){
+    toast('백업을 만들지 못했어요. 다시 해 보세요');
+  }).then(function(){ setBtnBusy(btn, false); });
+}
+$('btnExport').addEventListener('click', exportBackup);
+$('btnRestore').addEventListener('click', function(){ $('bkFile').value=''; $('bkFile').click(); });
+$('bkFile').addEventListener('change', function(){
+  pickerAt = 0;
+  var f = this.files && this.files[0];
+  this.value = '';
+  if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var env = null;
+    try{ env = JSON.parse(String(fr.result)); }catch(e){}
+    if(!env || env.fmt!=='nailbackup' || !env.ct){ toast('이 앱에서 만든 백업 파일이 아니에요'); return; }
+    restoreEnv = env;
+    var c = env.counts;
+    askConfirm('백업으로 복구할까요?',
+      '현재 이 기기의 데이터가 백업 파일 내용으로 교체됩니다. 지금 데이터는 되돌릴 수 없어요'+
+      (c ? ' (백업: 고객 '+c.customers+'명 · 예약 '+c.appointments+'건 · 사진 '+c.photos+'장)' : ''),
+      doRestore);
+  };
+  fr.onerror = function(){ toast('백업 파일을 읽을 수 없어요'); };
+  fr.readAsText(f);
+});
+function doRestore(){
+  var env = restoreEnv; if(!env) return;
+  restoreEnv = null;
+  var raw = JSON.stringify({v:1, iv:env.iv, ct:env.ct});
+  return decWith(dataKey, raw).then(function(txt){
+    return txt;
+  }, function(){
+    return askBackupPin(env);
+  }).then(function(txt){
+    if(!txt) return false;
+    var payload = JSON.parse(txt);
+    return applyBackup(payload.data || payload);
+  }).then(function(done){
+    if(done) toast('백업에서 복구했어요');
+  }).catch(function(){
+    toast('복구하지 못했어요. 백업 PIN을 확인해 주세요');
+  });
+}
+function askBackupPin(env){
+  bkEnv = env;
+  return new Promise(function(resolve){
+    bkPinResolve = resolve;
+    $('bkPinInput').value=''; $('bkPinErr').hidden=true;
+    openSheet('sheetBkPin');
+    setTimeout(function(){ $('bkPinInput').focus(); }, 260);
+  });
+}
+function bkPinDone(txt){ closeSheet('sheetBkPin'); var r=bkPinResolve; bkPinResolve=null; if(r) r(txt||null); }
+$('bkPinBg').addEventListener('click', function(){ bkPinDone(null); });
+$('bkPinCancel').addEventListener('click', function(){ bkPinDone(null); });
+$('bkPinOk').addEventListener('click', function(){
+  var env = bkEnv; if(!env) return;
+  var pin = $('bkPinInput').value.trim();
+  if(!/^[0-9]{4,8}$/.test(pin)){ $('bkPinErr').hidden=false; $('bkPinErr').textContent='숫자 PIN을 넣어 주세요'; return; }
+  $('bkPinOk').disabled = true;
+  deriveKey(pin, env.kdf.salt, env.kdf.iter||PBKDF2_ITER).then(function(r){
+    if(env.kdf.check && r.check!==env.kdf.check) throw new Error('bad-pin');
+    return decWith(r.key, JSON.stringify({v:1, iv:env.iv, ct:env.ct}));
+  }).then(function(txt){
+    $('bkPinOk').disabled=false;
+    bkPinDone(txt);
+  }).catch(function(){
+    $('bkPinOk').disabled=false;
+    $('bkPinErr').hidden=false;
+    $('bkPinErr').textContent='PIN이 맞지 않아요';
+  });
+});
+function applyBackup(data){
+  data = data || {};
+  dataKeys().forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+  MEM = {};
+  clearCaches(); thumbCache={}; fullCache={};
+  return idbClear().catch(function(){}).then(function(){
+    (data.customers||[]).forEach(function(r){ if(r&&r.id){ MEM[P.customer+r.id]=clone(r); queueSet(P.customer+r.id, r); } });
+    (data.appointments||[]).forEach(function(r){ if(r&&r.id){ MEM[P.appointment+r.id]=clone(r); queueSet(P.appointment+r.id, r); } });
+    (data.records||[]).forEach(function(r){ if(r&&r.id){ MEM[P.record+r.id]=clone(r); queueSet(P.record+r.id, r); } });
+    (data.memberships||[]).forEach(function(r){ if(r&&r.id){ MEM[P.membership+r.id]=clone(r); queueSet(P.membership+r.id, r); } });
+    (data.photoMetas||[]).forEach(function(r){ if(r&&r.id){ MEM[P.photo+r.id]=clone(r); queueSet(P.photo+r.id, r); } });
+    Object.keys(data.meta||{}).forEach(function(n){ MEM[P.meta+n]=clone(data.meta[n]); queueSet(P.meta+n, data.meta[n]); });
+    var chain = Promise.resolve();
+    (data.photos||[]).forEach(function(p){
+      if(!p||!p.id) return;
+      chain = chain.then(function(){ return idbPut({id:p.id, thumb:p.thumb||'', full:p.full||'', createdAt:p.createdAt||''}).catch(function(){}); });
+    });
+    return chain;
+  }).then(function(){
+    clearCaches();
+    renderAll();
+    renderSettings();
+    return true;
+  });
+}
+
+/* ---------- 전체 초기화 ---------- */
+$('btnReset').addEventListener('click', function(){
+  askConfirm('정말 모두 지울까요?',
+    '고객·예약·시술기록·회원권·사진이 이 기기에서 완전히 삭제됩니다. 백업 파일이 없으면 되돌릴 수 없어요.',
+    function(){
+      dataKeys().forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      MEM={}; clearCaches(); thumbCache={}; fullCache={};
+      idbClear().catch(function(){}).then(function(){
+        renderAll(); renderSettings();
+        toast('모든 데이터를 지웠어요');
+      });
+    });
+});
+
+/* ---------- PIN 바꾸기 ---------- */
+$('btnChangePin').addEventListener('click', function(){
+  $('pinCur').value=''; $('pinNew').value=''; $('pinNew2').value=''; $('pinErr').hidden=true;
+  openSheet('sheetPinChange');
+});
+$('pinSave').addEventListener('click', function(){
+  var cur=$('pinCur').value.trim(), nw=$('pinNew').value.trim(), nw2=$('pinNew2').value.trim();
+  var e=$('pinErr');
+  function bad(t){ e.hidden=false; e.textContent=t; }
+  if(!cur){ bad('지금 PIN을 넣어 주세요'); return; }
+  if(!/^[0-9]{4,8}$/.test(nw)){ bad('새 PIN은 숫자 4~8자리로 정해 주세요'); return; }
+  if(nw!==nw2){ bad('새 PIN을 두 번 같게 넣어 주세요'); return; }
+  e.hidden=true;
+  $('pinSave').disabled=true; $('pinSave').textContent='바꾸는 중…';
+  checkPin(cur).then(function(ok){
+    if(!ok) throw new Error('현재 PIN이 맞지 않아요');
+    var salt = randB64(16);
+    return deriveKey(nw, salt, PBKDF2_ITER).then(function(r){
+      var oldKey = dataKey;
+      return rewriteAll(oldKey, r.key).then(function(){
+        dataKey = r.key;
+        var prev = secRec()||{};
+        saveSec({v:1, salt:salt, iter:PBKDF2_ITER, check:r.check, len:nw.length, createdAt:prev.createdAt||nowISO(), changedAt:nowISO()});
+      });
+    });
+  }).then(function(){
+    $('pinSave').disabled=false; $('pinSave').textContent='바꾸기';
+    closeSheet('sheetPinChange');
+    renderSettings();
+    toast('PIN을 바꿨어요');
+  }).catch(function(err){
+    $('pinSave').disabled=false; $('pinSave').textContent='바꾸기';
+    bad(err && err.message==='현재 PIN이 맞지 않아요' ? '지금 PIN이 맞지 않아요' : 'PIN을 바꾸지 못했어요');
+  });
+});
+function rewriteAll(oldKey, newKey){
+  return writeChain.then(function(){
+    var chain = Promise.resolve();
+    Object.keys(MEM||{}).forEach(function(k){
+      chain = chain.then(function(){
+        return encWith(newKey, JSON.stringify(MEM[k])).then(function(out){ try{ localStorage.setItem(k, out); }catch(e){} });
+      });
+    });
+    return chain.then(function(){ return idbAllRaw(); }).then(function(rows){
+      var c = Promise.resolve();
+      (rows||[]).forEach(function(raw){
+        c = c.then(function(){
+          return photoDataFromRaw(raw, oldKey).then(function(d){
+            if(!d) return;
+            return idbPutWith(newKey, raw.id, d);
+          }).catch(function(){});
+        });
+      });
+      return c;
+    });
+  });
 }
 
 /* ---------- 자료 ---------- */
@@ -1456,18 +2260,29 @@ function openDb(){
   }
   return dbPromise;
 }
-function idbPut(obj){
+function idbPutRaw(row){
   return openDb().then(function(d){
     return new Promise(function(resolve,reject){
       var tx=d.transaction(DB_STORE,'readwrite');
-      tx.objectStore(DB_STORE).put(obj);
+      tx.objectStore(DB_STORE).put(row);
       tx.oncomplete=function(){ resolve(true); };
       tx.onerror=function(){ reject(tx.error); };
       tx.onabort=function(){ reject(tx.error); };
     });
   });
 }
-function idbGet(id){
+/* 사진 한 장(압축본+썸네일)을 AES-GCM 으로 잠가 IndexedDB 에 넣습니다. */
+function idbPutWith(key, id, data){
+  return encWith(key, JSON.stringify({thumb:data.thumb||'', full:data.full||'', createdAt:data.createdAt||''}))
+    .then(function(envStr){
+      var env=JSON.parse(envStr);
+      return idbPutRaw({id:id, v:1, iv:env.iv, ct:env.ct});
+    });
+}
+function idbPut(obj){
+  return idbPutWith(dataKey, obj.id, obj);
+}
+function idbGetRaw(id){
   return openDb().then(function(d){
     return new Promise(function(resolve,reject){
       var tx=d.transaction(DB_STORE,'readonly');
@@ -1476,6 +2291,39 @@ function idbGet(id){
       rq.onerror=function(){ reject(rq.error); };
     });
   });
+}
+function idbAllRaw(){
+  return openDb().then(function(d){
+    return new Promise(function(resolve,reject){
+      var tx=d.transaction(DB_STORE,'readonly');
+      var rq=tx.objectStore(DB_STORE).getAll();
+      rq.onsuccess=function(){ resolve(rq.result||[]); };
+      rq.onerror=function(){ reject(rq.error); };
+    });
+  }).catch(function(){ return []; });
+}
+/* 잠긴 사진 행을 풀어 {thumb,full,createdAt} 로 돌려줍니다. */
+function photoDataFromRaw(raw, key){
+  if(!raw) return Promise.resolve(null);
+  if(raw.v===1 && raw.ct){
+    return decWith(key||dataKey, JSON.stringify({v:1, iv:raw.iv, ct:raw.ct})).then(function(t){
+      try{ return JSON.parse(t); }catch(e){ return null; }
+    });
+  }
+  return Promise.resolve({thumb:raw.thumb||'', full:raw.full||'', createdAt:raw.createdAt||''});
+}
+function idbGet(id){
+  return idbGetRaw(id).then(function(raw){ return photoDataFromRaw(raw, dataKey); }).catch(function(){ return null; });
+}
+function idbClear(){
+  return openDb().then(function(d){
+    return new Promise(function(resolve,reject){
+      var tx=d.transaction(DB_STORE,'readwrite');
+      tx.objectStore(DB_STORE).clear();
+      tx.oncomplete=function(){ resolve(true); };
+      tx.onerror=function(){ reject(tx.error); };
+    });
+  }).catch(function(){ return false; });
 }
 function idbDel(id){
   return openDb().then(function(d){
@@ -3110,7 +3958,9 @@ $('custSave').addEventListener('click', function(){
 $('custDel').addEventListener('click', function(){
   var id=state.customerId; if(!id) return;
   var c=getRec(P.customer,id);
-  askConfirm('이 고객을 지울까요?', '예약 기록과 시술 기록은 지워지지 않고 그대로 남아요.', function(){
+  askConfirm('이 고객을 지울까요?',
+    '이 고객 정보가 이 기기에서 완전히 삭제됩니다. 백업 파일이 없으면 되돌릴 수 없어요. (예약·시술 기록은 남습니다)',
+    function(){
     var rec=getRec(P.customer,id);
     if(!rec) return;
     delRec(P.customer,id);
@@ -3347,7 +4197,13 @@ $('nextWeek').addEventListener('click', function(){ shiftWeek(1); });
 
 /* ---------- 처음 열 때 ---------- */
 setTab(state.tab);
-renderAll();
+if(!cryptoOk()){
+  showLock('nocrypto');
+}else if(secRec()){
+  lockApp();
+}else{
+  showLock('setup');
+}
 })();
 </script>
 </body>
